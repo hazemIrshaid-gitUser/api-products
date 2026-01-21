@@ -1,0 +1,23 @@
+
+@baseurl = https://localhost:7173
+
+@productId = 2779ee47-10b0-4bd7-8342-404006aa1392
+
+###
+POST {{baseurl}}/products
+Content-Type: application/json
+
+{
+  "Name": "cheips",
+  "Price": 5.99 
+}
+
+###
+GET {{baseurl}}/products/{{productId}}
+
+
+###
+HEAD {{baseurl}}/products/{{productId}}
+
+###
+OPTIONS {{baseurl}}/products
