@@ -1,4 +1,4 @@
-# 📘 README.md 
+# 📘 README.md – Attractive GitHub Version
 
 # 🛒 Products REST API (ASP.NET Core)
 
@@ -23,6 +23,7 @@ This project is part of **Engineer Issam Abdelbany’s course** for learning ASP
 - Use DTOs to separate Models from Responses  
 - Practice Repository Pattern and Dependency Injection  
 - Handle Optional Query Parameters (`?review=true`)  
+- Implement Pagination for Products (page & pagesize)
 
 ---
 
@@ -34,7 +35,8 @@ M02
 ├─ Controller
 │  └─ ProductController.cs
 ├─ Data
-│  └─ ProductRepository.cs
+│  ├─ ProductRepository.cs
+│  └─ PagedResults.cs       <-- New Pagination class
 ├─ Models
 │  ├─ Product.cs
 │  └─ ProductReviews.cs
@@ -44,8 +46,10 @@ M02
 │  └─ CreateProductReviews.cs
 ├─ Response
 │  ├─ ProductResponse.cs
-│  └─ ProductReviewResponse.cs
+│  ├─ ProductReviewResponse.cs
+│  └─ PagedProductResponse.cs  <-- Optional DTO wrapper for paged responses
 └─ Program.cs
+
 
 ````
 
@@ -53,15 +57,24 @@ M02
 
 ## 🔹 Main Endpoints
 
-| Method | Endpoint                             | Description               |
-|--------|--------------------------------------|---------------------------|
-| GET    | `/products/{productId}`              | Get product by Id         | 
-| GET    | `/products/{productId}?review=true`  | Get product with reviews  |
-| POST   | `/products`                          | Create a new product      |
-| HEAD   | `/products/{productId}`              | Check if product exists   |
-| OPTIONS| `/products`                          | List allowed HTTP methods |
+| Method | Endpoint                            | Description               |
+|--------|-------------------------------------|---------------------------|
+| GET    | `/products/{productId}`             | Get product by Id         |
+| GET    | `/products/{productId}?review=true` | Get product with reviews  |
+| POST   | `/products`                         | Create a new product      |
+| HEAD   | `/products/{productId}`             | Check if product exists   |
+| OPTIONS| `/products`                         | List allowed HTTP methods |
+| GET    | `/products?page=1&pagesize=10`      |List allowed HTTP methods  |
 
 ---
+
+## 🔹 Pagination Notes:
+
+page defaults to 1.
+
+pagesize defaults to 10 and is clamped between 1–100.
+
+Response includes TotalPages, HasNext, HasPrevious, and Values (products).
 
 ## 🔹 Request Example (POST)
 
@@ -118,3 +131,6 @@ M02
 I am a beginner programmer.
 This project is part of course training to learn
 ASP.NET Core RESTful API.
+
+```
+```

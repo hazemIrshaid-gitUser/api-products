@@ -1,14 +1,14 @@
 
 @baseurl = https://localhost:7173
 
-@productId = 2779ee47-10b0-4bd7-8342-404006aa1392
+@productId = 60631316-7a51-4247-b051-e258983ce2d1
 
 ###
 POST {{baseurl}}/products
 Content-Type: application/json
 
 {
-  "Name": "cheips",
+  "Name": "cheip",
   "Price": 5.99 
 }
 
@@ -21,3 +21,8 @@ HEAD {{baseurl}}/products/{{productId}}
 
 ###
 OPTIONS {{baseurl}}/products
+
+
+###
+GET {{baseurl}}/products?page=2&pagesize=20
+
