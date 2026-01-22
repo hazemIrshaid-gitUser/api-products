@@ -42,6 +42,21 @@ public class ProductController(ProductRepository repository) : ControllerBase
         return ProductResponse.ProductModel(product, reviews);
     }
 
+    [HttpGet]
+    public IActionResult GetPaged(int page = 1 , int pagesize = 10)
+    {
+        page = Math.Max(1,page);
+        pagesize = Math.Clamp(pagesize,1,100);
+
+        int totalcount = repository.GetProductsCount();
+        var produspaged =repository.GetPagedProducts(page, pagesize);
+        var pagedproducs = PagedResults<ProductResponse>.Create(
+            ProductResponse.ProductModels(produspaged),totalcount,page,pagesize
+        );
+
+        return Ok(pagedproducs) ;
+    }
+
     [HttpPost]
     public IActionResult AddNewProduct(CreateProductReqeust request)
     {
